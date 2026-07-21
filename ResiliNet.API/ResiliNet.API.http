@@ -1,0 +1,13 @@
+@API_URL = http://localhost:5200
+
+### API Ayakta mı Kontrolü
+GET {{API_URL}}/
+    
+### Yapay Zeka Risk Uyarısı (Risk %85 - Aksiyon Alınmalı)
+POST {{API_URL}}/api/trigger-warning
+Content-Type: application/json
+
+{
+  "region": "Silivri",
+  "riskLevel": 85
+}

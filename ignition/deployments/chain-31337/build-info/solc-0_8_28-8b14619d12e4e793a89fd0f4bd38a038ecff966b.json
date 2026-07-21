@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-8b14619d12e4e793a89fd0f4bd38a038ecff966b",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.11.0"
+  },
+  "userSourceNameMap": {
+    "contracts/DisasterFund.sol": "project/contracts/DisasterFund.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/DisasterFund.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\ncontract DisasterFund {\r\n    address public owner;\r\n    \r\n    // Fon tetiklendiğinde tetiklenecek olay\r\n    event FundDisbursed(string region, uint256 riskLevel);\r\n\r\n    constructor() {\r\n        owner = msg.sender;\r\n    }\r\n\r\n    // Risk seviyesi 80 ve üzeriyse fonu serbest bırak\r\n    function triggerEarlyWarningAction(string memory region, uint256 riskLevel) public {\r\n        require(riskLevel >= 80, \"Risk seviyesi yeterince yuksek degil!\");\r\n        \r\n        // Burada gerçek fon transferi işlemleri (transfer/call) yapılabilir.\r\n        // Şimdilik sistemin tetiklendiğini blockchain üzerinde kanıtlıyoruz.\r\n        emit FundDisbursed(region, riskLevel);\r\n    }\r\n}"
+      }
+    }
+  }
+}
